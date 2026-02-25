@@ -9,6 +9,7 @@ import SettingsToggle from './SettingsToggle';
 import FileSystemPathSelector from './FileSystemPathSelector';
 import ValidatedIntegerInput from './ValidatedIntegerInput';
 import SettingTextInput from './SettingTextInput';
+import SettingsButton from './SettingsButton';
 import shim from '@joplin/lib/shim';
 import { themeStyle } from '../../global-style';
 
@@ -23,6 +24,7 @@ interface Props {
 	themeId: number;
 
 	updateSettingValue: UpdateSettingValueCallback;
+	onSettingButtonClick?: (key: string) => void;
 }
 
 
@@ -127,7 +129,20 @@ const SettingComponent: React.FunctionComponent<Props> = props => {
 			/>
 		);
 	} else if (md.type === Setting.TYPE_BUTTON) {
-		// TODO: Not yet supported
+		return (
+			<SettingsButton
+				title={md.label()}
+				description={settingDescription}
+				clickHandler={() => {
+					if (md.onClick) {
+						md.onClick();
+					} else if (props.onSettingButtonClick) {
+						props.onSettingButtonClick(props.settingId);
+					}
+				}}
+				styles={props.styles}
+			/>
+		);
 	} else if (Setting.value('env') === 'dev') {
 		throw new Error(`Unsupported setting type: ${md.type}`);
 	}

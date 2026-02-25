@@ -176,6 +176,10 @@ class ConfigScreenComponent extends BaseScreenComponent<ConfigScreenProps, Confi
 		void NavService.go('ShareManager');
 	};
 
+	private onSettingButtonClick_ = (key: string) => {
+		console.warn(`Setting button clicked but not handled: ${key}`);
+	};
+
 	private setShowSearch_(searching: boolean) {
 		if (searching !== this.state.searching) {
 			this.setState({ searching });
@@ -743,6 +747,7 @@ class ConfigScreenComponent extends BaseScreenComponent<ConfigScreenProps, Confi
 				value={value}
 				themeId={this.props.themeId}
 				updateSettingValue={updateSettingValue}
+				onSettingButtonClick={this.onSettingButtonClick_}
 				styles={this.styles()}
 			/>
 		);
